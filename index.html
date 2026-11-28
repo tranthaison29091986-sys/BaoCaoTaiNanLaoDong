@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Báo cáo tai nạn lao động 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rõ ràng, thực dụng như tờ hướng dẫn dán ở phòng nhân sự – cho kế toán, nhân sự điền nhanh, nộp đúng hạn.
+   IDEA: một tờ mẫu Phụ lục XII có ô tự cộng và đèn báo lỗi, như biển báo an toàn trong xưởng.
+   PICTURE: bảng điền Phần I, Phần II ở đầu trang; bên cạnh là ô kết quả và các đèn kiểm tra.
+   COLOUR+TYPE: than chì #22201e, cam an toàn #ff6a13, trắng; vạch cảnh báo chéo; Be Vietnam Pro.
+   LAYOUT: máy điền mẫu → quy định chung → cổng nộp → cách điền từng ô → ví dụ → lưu ý → báo cáo khác → liên hệ. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141312);--ink:light-dark(#1d1b19,#f1ede8);--mute:light-dark(#5e5852,#b3aba3);--coal:#22201e;--hv:#ff6a13;--hvs:light-dark(#fff1e8,#2b1a10);--card:light-dark(#fff,#1d1b19);--soft:light-dark(#f4f2ef,#1b1a18);--line:light-dark(#e2ddd7,#37332f);--ok:light-dark(#1f7a3d,#6fd394);--bad:light-dark(#c2261b,#ff8a7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.05;margin:0 0 10px;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 14px;font-weight:800;text-wrap:balance}
+h3{font-size:18px;margin:18px 0 6px}
+.hero{background:var(--coal);color:#f6f1ea;position:relative}
+.hero p{color:#d6cdc3;max-width:66ch;margin:0}
+.stripe{height:14px;background:repeating-linear-gradient(-45deg,var(--hv) 0 18px,var(--coal) 18px 36px)}
+.top{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between}
+.due{background:var(--hv);color:#1d1208;border-radius:14px;padding:12px 18px;min-width:200px}
+.due b{display:block;font-size:clamp(30px,4vw,40px);line-height:1;font-weight:800;white-space:nowrap}
+.due span{font-size:14px;font-weight:600}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--soft);border-bottom:1px solid var(--line)}
+.nav a{flex:none;padding:8px 12px;border-radius:99px;text-decoration:none;font-size:14px;font-weight:600}
+.nav a:hover,.nav a:focus-visible{background:var(--card)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px}
+.tool{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;margin-top:24px}
+.box{background:var(--card);color:var(--ink);border-radius:14px;padding:18px;border:1px solid var(--line)}
+.box h3{margin:0 0 8px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+button{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--hv);border-color:var(--hv);color:#1d1208}
+input,select{width:100%;font:inherit;font-size:16px;padding:8px 10px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--hv);outline-offset:2px}
+.grid{width:100%;border-collapse:collapse;font-size:14px}
+.grid th,.grid td{border-bottom:1px solid var(--line);padding:6px 5px;text-align:center;vertical-align:middle}
+.grid th{font-weight:600;font-size:13px;background:var(--soft);line-height:1.25}
+.grid td:first-child,.grid th:first-child{text-align:left;min-width:150px}
+.grid input{min-width:58px;text-align:right;padding:6px 8px}
+.grid tr.sum td{font-weight:800;background:var(--hvs)}
+.grid td.out{text-align:right;padding-right:12px}
+.p2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:6px}
+label{display:block;font-size:13px;font-weight:600;margin:0 0 4px}
+.res .big{font-size:clamp(34px,5vw,48px);font-weight:800;line-height:1.05;white-space:nowrap;color:light-dark(#b8430a,#ff9a5c)}
+.lines div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.lines b{white-space:nowrap;text-align:right}
+.small{font-size:13px;color:var(--mute)}
+.checks{list-style:none;padding:0;margin:12px 0 0}
+.checks li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:14px}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;margin-top:4px;background:var(--ok)}
+.checks li.bad .dot{background:var(--bad)}.checks li.bad{color:var(--bad);font-weight:600}
+.copyrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+table.t{width:100%;border-collapse:collapse;font-size:15px}.t th,.t td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.t th{background:var(--soft);font-weight:600}.t td.num{text-align:right;white-space:nowrap}
+.alert{border-left:5px solid var(--hv);background:var(--hvs);padding:12px 16px;border-radius:8px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.alt{background:var(--soft)}
+ul.tick{padding-left:20px}ul.tick li{margin:6px 0}
+.foot{background:var(--coal);color:#f6f1ea}.foot a{color:#fff}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.t{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.checks li.bad .dot{animation:bl 1.2s ease-in-out infinite alternate}@keyframes bl{to{opacity:.35}}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<div class="stripe" aria-hidden="true"></div>
+<header class="hero band"><div class="in">
+<div class="top">
+<div style="flex:1 1 520px">
+<p class="small" style="color:#c9bfb4">BHXHSOS0915268096 · Cập nhật 28/11/2026</p>
+<h1>Báo cáo tình hình tai nạn lao động năm 2026: điền đúng Phụ lục XII, nộp trước 10/01/2027</h1>
+<p>Số liệu từ 01/01/2026 đến 31/12/2026, nộp Sở Nội vụ nơi đặt trụ sở chính, kể cả khi trong năm không có tai nạn. Điền số liệu vào bảng dưới đây để trang tự cộng các dòng, đổi tiền sang nghìn đồng và báo những chỗ hay sai.</p>
+</div>
+<div class="due" aria-live="polite"><span>Còn lại đến hạn 10/01/2027</span><b id="days">–</b><span id="dayl"></span></div>
+</div>
+<div class="tool" id="mau">
+<div class="box">
+<h3>Phần I – Số vụ, số người bị nạn</h3>
+<div class="presets"><button type="button" class="pri" data-ex="0">Không có tai nạn (ví dụ A)</button><button type="button" data-ex="1">Có 1 vụ (ví dụ B)</button><button type="button" data-ex="2">Xóa trắng</button></div>
+<div class="scroll"><table class="grid" id="g1"><thead><tr><th>Dòng</th><th>Tổng số vụ</th><th>Vụ có người chết</th><th>Vụ từ 2 người bị nạn</th><th>Người bị nạn</th><th>Trong đó nữ</th><th>Người chết</th><th>Bị thương nặng</th></tr></thead><tbody></tbody></table></div>
+<p class="small">Dòng 1 và dòng 3 tự cộng. Các cột "Nạn nhân không thuộc quyền quản lý" trên mẫu ghi 0 nếu nạn nhân đều là lao động của công ty. Dòng 1.2 (yếu tố gây chấn thương) và 1.3 (nghề nghiệp) điền cùng số liệu với dòng 1, chia theo danh mục của mẫu.</p>
+<h3 style="margin-top:16px">Phần II – Thiệt hại (nhập bằng đồng)</h3>
+<div class="p2">
+<div><label for="ng">Ngày nghỉ vì TNLĐ</label><input id="ng" inputmode="numeric"></div>
+<div><label for="yt">Y tế (đ)</label><input id="yt" inputmode="numeric"></div>
+<div><label for="lg">Trả lương điều trị (đ)</label><input id="lg" inputmode="numeric"></div>
+<div><label for="bt">Bồi thường/Trợ cấp (đ)</label><input id="bt" inputmode="numeric"></div>
+<div><label for="ts">Thiệt hại tài sản (đ)</label><input id="ts" inputmode="numeric"></div>
+</div>
+</div>
+<div class="box res" aria-live="polite">
+<div class="small">Chi phí – Tổng số, ghi vào mẫu (nghìn đồng)</div>
+<div class="big" id="tong">0</div>
+<div class="lines" style="margin-top:10px">
+<div><span>Y tế</span><b id="o_yt">0</b></div>
+<div><span>Trả lương trong thời gian điều trị</span><b id="o_lg">0</b></div>
+<div><span>Bồi thường/Trợ cấp</span><b id="o_bt">0</b></div>
+<div><span>Thiệt hại tài sản</span><b id="o_ts">0</b></div>
+<div><span>Tổng số ngày nghỉ</span><b id="o_ng">0</b></div>
+<div><span>Dòng 3 – tổng số vụ / người bị nạn</span><b id="o_d3">0 / 0</b></div>
+</div>
+<ul class="checks" id="chk"></ul>
+<div class="copyrow"><button type="button" class="pri" id="cp">Sao chép số liệu để điền mẫu</button></div>
+<p class="small" id="cpm"></p>
+</div>
+</div>
+</div></header>
+<nav class="nav" aria-label="Mục lục"><a href="#mau">Điền mẫu</a><a href="#quydinh">Quy định chung</a><a href="#cong">Cổng nộp</a><a href="#cachdien">Cách điền từng ô</a><a href="#vidu">Ví dụ</a><a href="#luuy">Lưu ý</a><a href="#khac">Báo cáo khác</a><a href="#lienhe">Liên hệ</a></nav>
+
+<section class="band" id="quydinh"><div class="in">
+<h2>Quy định chung</h2>
+<p>Mọi doanh nghiệp, cơ sở có sử dụng lao động đều phải nộp, mỗi năm 2 kỳ (Điều 36 Luật An toàn, vệ sinh lao động 2015; khoản 1 Điều 24 NĐ 39/2016/NĐ-CP).</p>
+<div class="scroll"><table class="t stack"><thead><tr><th>Nội dung</th><th>Quy định</th></tr></thead><tbody>
+<tr><td>Ai phải nộp</td><td>Mọi doanh nghiệp, cơ sở sử dụng lao động theo hợp đồng, kể cả khi trong kỳ không có tai nạn (ghi số 0)</td></tr>
+<tr><td>Kỳ 6 tháng</td><td>Số liệu 01/01 – 30/6; nộp trước ngày 05/7</td></tr>
+<tr><td>Kỳ cả năm</td><td>Số liệu 01/01 – 31/12 (cả năm, không phải 6 tháng cuối); nộp trước ngày 10/01 năm sau. Năm 2026: trước 10/01/2027</td></tr>
+<tr><td>Mẫu</td><td>Phụ lục XII NĐ 39/2016/NĐ-CP – Báo cáo tổng hợp tình hình tai nạn lao động cấp cơ sở (6 tháng hoặc cả năm)</td></tr>
+<tr><td>Nơi nộp</td><td>Sở Nội vụ (trước đây là Sở LĐTBXH) nơi đặt trụ sở chính</td></tr>
+<tr><td>Hình thức</td><td>Trực tiếp, fax, bưu điện, thư điện tử; nhiều nơi có cổng trực tuyến (xem bảng dưới), theo công văn hướng dẫn của Sở Nội vụ từng kỳ</td></tr>
+<tr><td>Người chưa có HĐLĐ</td><td>UBND xã tổng hợp, báo cáo lên cấp trên (doanh nghiệp không báo cáo phần này)</td></tr>
+<tr><td>Phạt khi không nộp, nộp trễ</td><td>Điều 20 NĐ 12/2022/NĐ-CP: cá nhân 5 – 10 triệu đ; tổ chức gấp đôi, 10 – 20 triệu đ</td></tr>
+</tbody></table></div>
+<div class="alert"><b>Báo cáo định kỳ khác với khai báo tai nạn.</b> Khi xảy ra tai nạn chết người hoặc làm bị thương nặng từ 2 người trở lên, doanh nghiệp phải khai báo ngay cho cơ quan có thẩm quyền, không chờ đến kỳ báo cáo.</div>
+</div></section>
+
+<section class="band alt" id="cong"><div class="in">
+<h2>Cổng nộp trực tuyến</h2>
+<div class="scroll"><table class="t stack"><thead><tr><th>Cổng</th><th>Dùng cho</th><th>Ghi chú</th></tr></thead><tbody>
+<tr><td><b>tnld.vieclam.gov.vn</b></td><td>Hệ thống báo cáo tai nạn lao động trực tuyến (đăng nhập bằng tài khoản doanh nghiệp)</td><td>Dùng khi Sở Nội vụ tỉnh hướng dẫn nộp qua cổng này; kiểm tra công văn từng kỳ</td></tr>
+<tr><td><b>atld-sldtbxh.tphcm.gov.vn</b></td><td>Doanh nghiệp có trụ sở tại TP. Hồ Chí Minh: báo cáo tai nạn lao động và công tác ATVSLĐ</td><td>Sở Nội vụ TP.HCM tiếp nhận qua cổng này, ví dụ kỳ 6 tháng 2025 theo CV 5092/SNV-VLATLĐ</td></tr>
+<tr><td>Email, bưu điện, trực tiếp</td><td>Các tỉnh chưa có cổng riêng, hoặc khi cổng lỗi</td><td>Theo địa chỉ trong công văn của Sở Nội vụ nơi đặt trụ sở</td></tr>
+</tbody></table></div>
+<p>Kỳ có tai nạn hay không đều phải nộp. Sau khi nộp trực tuyến, chụp màn hình xác nhận để lưu hồ sơ.</p>
+</div></section>
+
+<section class="band" id="cachdien"><div class="in">
+<h2>Mẫu Phụ lục XII và cách điền từng ô</h2>
+<p>Mẫu gồm 3 phần: thông tin chung, Phần I (số vụ, số người bị nạn) và Phần II (thiệt hại). Dùng bản Word chính thức của Phụ lục XII để nộp; các bảng dưới đây giải thích từng ô.</p>
+<div class="grid2">
+<div><h3>Thông tin chung (đầu mẫu)</h3>
+<table class="t stack"><thead><tr><th>Ô cần điền</th><th>Cách điền</th></tr></thead><tbody>
+<tr><td>Đơn vị báo cáo, địa chỉ</td><td>Tên, địa chỉ theo Giấy chứng nhận đăng ký doanh nghiệp; kèm mã đơn vị hành chính</td></tr>
+<tr><td>Kỳ báo cáo, ngày báo cáo</td><td>"Cả năm 2026"; ngày lập báo cáo</td></tr>
+<tr><td>Loại hình cơ sở (mã)</td><td>Công ty TNHH, cổ phần, doanh nghiệp tư nhân… và mã tương ứng theo chú thích của mẫu</td></tr>
+<tr><td>Lĩnh vực sản xuất chính (mã ngành)</td><td>Ngành kinh doanh chính và mã ngành kinh tế Việt Nam</td></tr>
+<tr><td>Tổng số lao động, trong đó nữ</td><td>Số lao động của cơ sở trong kỳ báo cáo</td></tr>
+<tr><td>Tổng quỹ lương (triệu đồng)</td><td>Tổng quỹ lương cả năm</td></tr>
+<tr><td>Nơi nhận</td><td>Sở Nội vụ tỉnh, thành phố nơi đặt trụ sở chính</td></tr>
+</tbody></table></div>
+<div><h3>Phần I – Các nhóm cột</h3>
+<table class="t stack"><thead><tr><th>Nhóm cột</th><th>Cột con</th><th>Ghi chú</th></tr></thead><tbody>
+<tr><td>Số vụ (vụ)</td><td>Tổng số; Số vụ có người chết; Số vụ có từ 2 người bị nạn trở lên</td><td>Một vụ có thể được đếm ở cả 2 cột con</td></tr>
+<tr><td>Số người bị nạn (người)</td><td>Tổng số; Số lao động nữ</td><td>Mỗi nhóm tách thêm cột "Nạn nhân không thuộc quyền quản lý"</td></tr>
+<tr><td>Phân loại theo mức độ thương tật</td><td>Số người chết; Số người bị thương nặng</td><td>Cũng tách cột "Nạn nhân không thuộc quyền quản lý"</td></tr>
+</tbody></table></div>
+</div>
+<h3>Phần I – Các dòng chỉ tiêu</h3>
+<div class="scroll"><table class="t stack"><thead><tr><th>Dòng</th><th>Chỉ tiêu</th></tr></thead><tbody>
+<tr><td>1</td><td>Tai nạn lao động</td></tr>
+<tr><td>1.1</td><td>Phân theo nguyên nhân xảy ra TNLĐ (mỗi vụ chỉ ghi 1 nguyên nhân chính)</td></tr>
+<tr><td>a)</td><td>Do người sử dụng lao động: không có thiết bị an toàn hoặc thiết bị không đảm bảo an toàn; không có hoặc không đủ phương tiện bảo vệ cá nhân; tổ chức lao động chưa hợp lý; chưa huấn luyện hoặc huấn luyện ATVSLĐ chưa đầy đủ; không có quy trình, biện pháp làm việc an toàn; điều kiện làm việc không tốt</td></tr>
+<tr><td>b)</td><td>Do người lao động: vi phạm nội quy, quy trình, biện pháp làm việc an toàn; không sử dụng phương tiện bảo vệ cá nhân</td></tr>
+<tr><td>c)</td><td>Khách quan khó tránh, nguyên nhân chưa kể đến</td></tr>
+<tr><td>1.2</td><td>Phân theo yếu tố gây chấn thương (ghi theo danh mục trong chú thích của mẫu)</td></tr>
+<tr><td>1.3</td><td>Phân theo nghề nghiệp (ghi mã nghề theo danh mục nghề nghiệp Việt Nam)</td></tr>
+<tr><td>2</td><td>Tai nạn được hưởng trợ cấp theo khoản 2 Điều 39 Luật ATVSLĐ (ví dụ tai nạn trên đường đi làm, tai nạn giao thông liên quan đến công việc)</td></tr>
+<tr><td>3</td><td>Tổng số = dòng 1 + dòng 2</td></tr>
+</tbody></table></div>
+<h3>Phần II – Thiệt hại do tai nạn lao động</h3>
+<div class="scroll"><table class="t stack"><thead><tr><th>Cột</th><th>Cách điền</th></tr></thead><tbody>
+<tr><td>Tổng số ngày nghỉ vì TNLĐ</td><td>Gồm cả ngày nghỉ theo chế độ</td></tr>
+<tr><td>Chi phí tính bằng tiền – Tổng số (nghìn đồng)</td><td>= Y tế + Trả lương trong thời gian điều trị + Bồi thường/Trợ cấp</td></tr>
+<tr><td>Y tế</td><td>Chi phí sơ cứu, cấp cứu, điều trị do công ty chi</td></tr>
+<tr><td>Trả lương trong thời gian điều trị</td><td>Tiền lương công ty trả cho ngày nghỉ điều trị</td></tr>
+<tr><td>Bồi thường/Trợ cấp</td><td>Khoản công ty bồi thường hoặc trợ cấp cho nạn nhân</td></tr>
+<tr><td>Thiệt hại tài sản (nghìn đồng)</td><td>Giá trị máy móc, nhà xưởng, hàng hóa bị hư hỏng</td></tr>
+</tbody></table></div>
+<p>Cuối mẫu: đại diện người sử dụng lao động ký, ghi rõ họ tên, chức vụ, đóng dấu.</p>
+</div></section>
+
+<section class="band alt" id="vidu"><div class="in">
+<h2>Ví dụ điền mẫu</h2>
+<p class="small">Số liệu giả định. Bấm nút ví dụ ở bảng đầu trang để xem số liệu điền sẵn.</p>
+<div class="grid2">
+<div><h3>Ví dụ A – Công ty không có tai nạn trong năm</h3>
+<p>Công ty TNHH X, 85 lao động (32 nữ), tổng quỹ lương 2026 là 8.400 triệu đồng.</p>
+<ul class="tick"><li>Điền đủ phần thông tin chung.</li><li>Phần I và Phần II: ghi số 0 vào dòng 1, dòng 2 và dòng 3 — không để trống, không bỏ nộp.</li><li>Ký, đóng dấu, nộp trước 10/01/2027.</li></ul></div>
+<div><h3>Ví dụ B – Công ty có 1 vụ tai nạn</h3>
+<p>Tháng 8/2026, một công nhân nữ của Công ty Y bị kẹt tay vào máy ép, bị thương nặng. Biên bản điều tra xác định nguyên nhân chính: người lao động không sử dụng phương tiện bảo vệ cá nhân. Nạn nhân nghỉ 45 ngày. Công ty chi y tế 12.000.000 đ, trả lương ngày nghỉ 9.000.000 đ, bồi thường 30.000.000 đ; máy không hỏng.</p>
+<ul class="tick"><li>Phần I: dòng 1, dòng 1.1 b), 1.2 (máy, thiết bị), 1.3 (công nhân vận hành máy) và dòng 3 đều ghi 1 vụ, 1 người bị nạn, 1 nữ, 1 bị thương nặng; dòng 2 ghi 0.</li><li>Phần II: ngày nghỉ 45; Y tế 12.000; Trả lương 9.000; Bồi thường 30.000; Chi phí – Tổng số 51.000; Thiệt hại tài sản 0.</li><li>Kiểm tra: 12.000 + 9.000 + 30.000 = 51.000 nghìn đồng. Đơn vị là nghìn đồng, không ghi 51.000.000.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="luuy"><div class="in grid2">
+<div><h2>Lưu ý trước khi nộp</h2>
+<ul class="tick">
+<li>Báo cáo cả năm phải khớp với kỳ 6 tháng: số vụ cả năm ≥ số vụ 6 tháng đầu.</li>
+<li>Mỗi vụ chỉ xếp vào 1 nguyên nhân chính, lấy theo biên bản điều tra tai nạn.</li>
+<li>Kiểm tra cộng dọc: dòng 3 = dòng 1 + dòng 2; tổng các nguyên nhân ở 1.1 = dòng 1.</li>
+<li>Theo dõi công văn hướng dẫn của Sở Nội vụ tỉnh (thường ra cuối tháng 12) để biết email hoặc cổng nộp trực tuyến của kỳ cả năm.</li>
+<li>Lưu bản ký và bằng chứng đã gửi (email, ảnh chụp màn hình xác nhận) để đối chiếu khi thanh tra.</li>
+</ul></div>
+<div id="khac"><h2>Các báo cáo cuối năm khác</h2>
+<p class="small">Không thay thế báo cáo tai nạn lao động.</p>
+<table class="t stack"><thead><tr><th>Báo cáo</th><th>Cơ quan nhận</th><th>Hạn (kỳ năm 2026)</th></tr></thead><tbody>
+<tr><td>Báo cáo tình hình tai nạn lao động (Phụ lục XII NĐ 39/2016)</td><td>Sở Nội vụ</td><td>Trước 10/01/2027</td></tr>
+<tr><td>Báo cáo công tác an toàn, vệ sinh lao động (Phụ lục II TT 07/2016/TT-BLĐTBXH)</td><td>Sở Nội vụ</td><td>Trước 10/01/2027</td></tr>
+<tr><td>Báo cáo tình hình sử dụng lao động (Mẫu 01/PLI NĐ 145/2020)</td><td>Sở Nội vụ (Hà Nội: congvieclam.hanoi.gov.vn)</td><td>Hà Nội: đến hết 05/12/2026 theo CV 8865/SNV-VLATLĐ</td></tr>
+<tr><td>Báo cáo y tế lao động (TT 19/2016/TT-BYT)</td><td>Trung tâm Kiểm soát bệnh tật tỉnh</td><td>Theo hướng dẫn CDC tỉnh</td></tr>
+</tbody></table></div>
+</div></section>
+
+<footer class="band foot" id="lienhe"><div class="in grid2">
+<div><h2 style="color:#fff">Nhóm BHXH SOS</h2><p>Hỗ trợ BHXH, lao động, an toàn vệ sinh lao động, Quỹ phòng chống thiên tai.</p>
+<p>Điện thoại, Zalo: <b>0915 268 096</b><br><a href="https://zalo.me/g/fxdkg9pytonxxzi9hqvq">Nhóm Zalo hỗ trợ</a> · <a href="https://www.facebook.com/profile.php?id=61591517202323">Facebook</a></p></div>
+<div><h3 style="color:#fff">Căn cứ và nguồn</h3><p class="small" style="color:#d6cdc3">Luật An toàn, vệ sinh lao động 2015 (Điều 36, khoản 2 Điều 39); NĐ 39/2016/NĐ-CP (Điều 24, Phụ lục XII); NĐ 12/2022/NĐ-CP (Điều 20, xử phạt). Tham khảo: Mẫu Báo cáo tai nạn lao động – LuatVietnam; NĐ 39/2016/NĐ-CP, Phụ lục XII – caselaw.vn; Báo cáo tình hình tai nạn lao động, mức phạt – EasyHRM; Có bắt buộc nộp báo cáo tình hình TNLĐ không – Thư viện Pháp luật. Nội dung mang tính tham khảo; làm theo công văn hướng dẫn của Sở Nội vụ nơi đặt trụ sở.</p></div>
+</div></footer>
+<script>{
+const $=id=>document.getElementById(id);
+const COLS=['vu','vuc','vu2','ng','nu','chet','nang'];
+const ROWS=[['a','1.1 a) Do người sử dụng lao động'],['b','1.1 b) Do người lao động'],['c','1.1 c) Khách quan, chưa kể đến'],['r2','2. Tai nạn theo khoản 2 Điều 39']];
+const num=v=>Number(String(v).replace(/[^\d]/g,''))||0;
+const fmt=n=>Math.round(n).toLocaleString('vi-VN');
+const tb=$('g1').tBodies[0];
+const cells=r=>COLS.map(c=>'<td><input inputmode="numeric" id="'+r+'_'+c+'" aria-label="'+r+' '+c+'"></td>').join('');
+const outs=r=>COLS.map(c=>'<td class="out" id="'+r+'_'+c+'">0</td>').join('');
+tb.innerHTML='<tr class="sum"><td>1. Tai nạn lao động (= a + b + c)</td>'+outs('r1')+'</tr>'+
+ ROWS.slice(0,3).map(([k,t])=>'<tr><td>'+t+'</td>'+cells(k)+'</tr>').join('')+
+ '<tr><td>'+ROWS[3][1]+'</td>'+cells('r2')+'</tr>'+
+ '<tr class="sum"><td>3. Tổng số (= 1 + 2)</td>'+outs('r3')+'</tr>';
+const MONEY=['yt','lg','bt','ts'],ALL=[...ROWS.flatMap(([k])=>COLS.map(c=>k+'_'+c)),'ng',...MONEY];
+const get=id=>num($(id).value);
+function calc(){
+  const s={r1:{},r3:{}};
+  COLS.forEach(c=>{s.r1[c]=get('a_'+c)+get('b_'+c)+get('c_'+c);s.r3[c]=s.r1[c]+get('r2_'+c);$('r1_'+c).textContent=fmt(s.r1[c]);$('r3_'+c).textContent=fmt(s.r3[c])});
+  const k=MONEY.map(m=>get(m)/1000),tong=k[0]+k[1]+k[2];
+  $('tong').textContent=fmt(tong);MONEY.forEach((m,i)=>$('o_'+m).textContent=fmt(k[i]));
+  $('o_ng').textContent=fmt(get('ng'));$('o_d3').textContent=fmt(s.r3.vu)+' / '+fmt(s.r3.ng);
+  const t=s.r3,ck=[];
+  const bad=MONEY.some(m=>get(m)%1000);
+  ck.push([t.vuc<=t.vu&&t.vu2<=t.vu,'Số vụ có người chết, số vụ từ 2 người bị nạn không vượt tổng số vụ']);
+  ck.push([t.ng>=t.vu+t.vu2,'Số người bị nạn đủ so với số vụ (mỗi vụ ít nhất 1 người, vụ từ 2 người bị nạn tính 2)']);
+  ck.push([t.nu<=t.ng&&t.chet+t.nang<=t.ng,'Số nữ, số người chết + bị thương nặng không vượt số người bị nạn']);
+  ck.push([t.vuc<=t.chet&&(t.vuc>0)===(t.chet>0),'Vụ có người chết khớp với số người chết']);
+  ck.push([!(t.vu>0&&tong===0&&get('ng')===0),'Có tai nạn thì nên có số ngày nghỉ hoặc chi phí ở Phần II']);
+  ck.push([!bad,'Tiền nhập chẵn nghìn đồng (mẫu ghi theo đơn vị nghìn đồng)']);
+  if(t.vuc>0||t.nang>=2) ck.push([false,'Vụ chết người hoặc vụ làm bị thương nặng từ 2 người trở lên phải được khai báo ngay khi xảy ra; kiểm tra đã khai báo chưa']);
+  if(t.vu===0) ck.push([true,'Năm không có tai nạn: vẫn ghi 0 vào dòng 1, 2, 3 và nộp đúng hạn']);
+  $('chk').innerHTML=ck.map(([ok,txt])=>'<li class="'+(ok?'':'bad')+'"><span class="dot" aria-hidden="true"></span><span>'+(ok?'Đạt: ':'Cần xem lại: ')+txt+'</span></li>').join('');
+  window.__s={s,k,tong};
+  try{localStorage.setItem('tnld-2026',JSON.stringify(ALL.map(id=>$(id).value)))}catch(e){}
+}
+function load(vals){ALL.forEach((id,i)=>$(id).value=vals[i]??'');calc()}
+const EX=[ALL.map(()=> '0'),(()=>{const v={b_vu:1,b_ng:1,b_nu:1,b_nang:1,ng:45,yt:'12.000.000',lg:'9.000.000',bt:'30.000.000',ts:0};return ALL.map(id=>String(v[id]??0))})(),ALL.map(()=> '')];
+document.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>load(EX[+b.dataset.ex])));
+document.querySelector('.tool').addEventListener('input',calc);
+MONEY.forEach(m=>$(m).addEventListener('blur',()=>{const n=num($(m).value);$(m).value=n?n.toLocaleString('vi-VN'):''}));
+let saved=null;try{saved=JSON.parse(localStorage.getItem('tnld-2026')||'null')}catch(e){}
+load(saved||EX[1]);
+$('cp').addEventListener('click',()=>{const {s,k,tong}=window.__s,line=r=>COLS.map(c=>s[r][c]).join(' | ');
+  const r2=COLS.map(c=>get('r2_'+c)).join(' | ');
+  const txt='BÁO CÁO TÌNH HÌNH TNLĐ CẢ NĂM 2026 (Phụ lục XII)\nCột: Tổng số vụ | Vụ có người chết | Vụ từ 2 người | Người bị nạn | Nữ | Chết | Bị thương nặng\nDòng 1: '+line('r1')+'\n  a) '+COLS.map(c=>get('a_'+c)).join(' | ')+'\n  b) '+COLS.map(c=>get('b_'+c)).join(' | ')+'\n  c) '+COLS.map(c=>get('c_'+c)).join(' | ')+'\nDòng 2: '+r2+'\nDòng 3: '+line('r3')+'\nPhần II (nghìn đồng): Ngày nghỉ '+fmt(get('ng'))+'; Chi phí tổng '+fmt(tong)+'; Y tế '+fmt(k[0])+'; Trả lương '+fmt(k[1])+'; Bồi thường/Trợ cấp '+fmt(k[2])+'; Thiệt hại tài sản '+fmt(k[3]);
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{$('cpm').textContent='Đã sao chép. Dán vào ghi chú rồi điền sang bản Word Phụ lục XII.'},()=>{$('cpm').textContent='Trình duyệt chặn sao chép. Hãy chép tay các số ở bảng.'})});
+const d=Math.ceil((new Date(2027,0,10)-new Date(new Date().toDateString()))/864e5);
+$('days').textContent=d>0?d+' ngày':(d===0?'Hôm nay':'Đã quá hạn');
+$('dayl').textContent=d>0?'Nộp trước ngày 10/01/2027':'Nộp ngay và giữ bằng chứng đã gửi';
+}</script></body></html>
